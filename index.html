@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注意力残影 · Attention Afterimage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>注意力残影</h1>
+      <p class="app__subtitle">看见任务切换时，大脑里没关掉的那盏灯</p>
+    </header>
+
+    <section class="intro">
+      <p>
+        心理学家把这种现象叫做 <strong>Attention Residue（注意力残留）</strong>——
+        当你从任务 A 切到任务 B 时，大脑并没有完全"关掉" A，
+        有一部分注意力仍然滞留在原地，像相机曝光过度后留下的
+        <strong>残影</strong>一样，悄悄拖慢你在 B 上的表现。
+      </p>
+      <p class="intro__example">
+        举个例子：开会开到一半瞄了一眼没回完的消息，会议结束后你会发现，
+        自己有好一阵子都没法完全专注在下一件事上——那段"回不过神"的时间，
+        就是残影在发挥作用。
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>第一步：记录你今天的任务切换</h2>
+      <p class="panel__hint">
+        按时间顺序输入你今天做的事情，每行一条，格式为
+        <code>时长(分钟) 任务名 完成度(0-100)</code>，例如：
+      </p>
+      <pre class="panel__example">45 写周报 60
+10 回消息 100
+30 开会 40
+20 写代码 30</pre>
+      <textarea id="logInput" rows="8" placeholder="45 写周报 60&#10;10 回消息 100&#10;30 开会 40&#10;20 写代码 30"></textarea>
+      <div class="panel__actions">
+        <button id="analyzeBtn" class="btn btn--primary">生成我的残影图</button>
+        <button id="demoBtn" class="btn btn--ghost">先看个例子</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="result" hidden>
+      <h2>第二步：你的注意力残影图</h2>
+      <p class="result__hint">
+        每一根柱子代表一个任务；柱子后面拖出的"影子"越长，
+        说明上一件未完成的事在这件事上留下的残影越重。
+      </p>
+      <div id="chart" class="chart"></div>
+      <div id="verdict" class="verdict"></div>
+    </section>
+
+    <section class="explain">
+      <h2>能做什么 / 不能做什么</h2>
+      <ul>
+        <li><strong>能做什么：</strong>把你的任务切换记录，转化为一张直观的"残影"可视化图，帮你看见哪些任务切换让你付出了额外的注意力损耗。</li>
+        <li><strong>不能做什么：</strong>它不是精确的脑科学测量仪器，残影强度是基于「完成度、时长、切换频率」的启发式估算，用于自我觉察，不用于任何医学或专业诊断。</li>
+      </ul>
+      <p class="explain__more">
+        <strong>适合谁？</strong> 常常觉得"一天很忙却没做成什么事"的人、
+        喜欢任务多开却发现效率下降的人、想理解为什么"深度工作"很难被打断又恢复的人。
+      </p>
+      <p class="explain__more">
+        <strong>怎么用？三步开始：</strong>
+        ① 回忆并记录今天做过的几件事和完成度 →
+        ② 点击"生成我的残影图" →
+        ③ 看哪根影子最长，那就是今天拖慢你最多的一次切换。
+      </p>
+      <p class="explain__more">
+        本工具所有计算都在你的浏览器本地完成（不联网、不上传任何数据），
+        可以把它想成一把"注意力体重秤"——不完美，但足够让你对自己的专注状态有个大概认知。
+      </p>
+    </section>
+
+    <footer class="app__footer">
+      <p>零依赖 · 纯本地计算 · 不收集任何数据</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
